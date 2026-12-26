@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小六法隨身查</title>
+<meta name="description" content="查小六法收錄的法規全文，每一項、每一款都有標示，並收錄釋字與憲判字全文。">
+<meta property="og:title" content="小六法隨身查">
+<meta property="og:description" content="查小六法收錄的法規全文，每一項、每一款都有標示，並收錄釋字與憲判字全文。">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+try{var s=JSON.parse(localStorage.getItem('xlf-v1')||'{}');if(s.theme)document.documentElement.dataset.reader=s.theme;if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px')}catch(e){}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">跳到內容</a>
+<header class="top">
+  <a class="brand" href="#home">小六法<span>隨身查</span></a>
+  <form class="q" id="qf" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜尋法規、條號、釋字或文字" placeholder="民法184、釋字748、誹謗">
+  </form>
+  <nav class="tabs" aria-label="主要頁面"><a href="#home" data-t="home">法規</a><a href="#cases" data-t="cases">釋字・憲判字</a><a href="#about" data-t="about">說明</a></nav>
+  <button type="button" class="ib" id="aa" aria-label="字級與深淺色" aria-expanded="false"><span>Aa</span></button>
+  <div class="pop" id="pop" hidden>
+    <div class="row"><span>字級</span><button type="button" data-fs="-1" aria-label="字小一點">小</button><output id="fsv">17</output><button type="button" data-fs="1" aria-label="字大一點">大</button></div>
+    <div class="row"><span>底色</span><button type="button" data-th="">自動</button><button type="button" data-th="light">淺色</button><button type="button" data-th="dark">深色</button></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><p class="load">載入中…</p></main>
+<dialog class="pk" id="pk" aria-labelledby="pkt">
+  <div class="pkh"><h2 id="pkt"></h2><button type="button" class="ib" data-x="pk" aria-label="關閉條文清單">✕</button></div>
+  <form id="lf"><input id="li" type="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="輸入條號，或在這部法規裡找字" placeholder="輸入條號，或找字"><button class="btn">前往</button></form>
+  <p class="pkn" id="pkn" role="status"></p>
+  <div class="pkb"><nav class="pkl" id="pkl" aria-label="條文清單"></nav><div class="rail" id="rail" aria-hidden="true"><i></i></div><output class="bub" id="bub" aria-hidden="true" hidden></output></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="load">這個網站需要開啟 JavaScript。</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
