@@ -72,7 +72,10 @@ async function lawPage(p,no,rest){const li=I.laws.find(l=>l[0]===p);if(!li)retur
  if(no)jump(h,'law-'+p+'-'+no);else scrollTo(0,0)}
 function jump(h,art){const a=$('#'+CSS.escape(art));if(!a){toast('這部法規沒有這一條');return}
  $$('.art.on,.ln.on').forEach(x=>x.classList.remove('on'));a.classList.add('on');const el=h!==art&&$('#'+CSS.escape(h))||a;if(el!==a)el.classList.add('on');
- let n=0;const go=()=>{el.scrollIntoView({block:'start'});if(++n<4)requestAnimationFrame(go)};go();setTimeout(()=>el.scrollIntoView({block:'start'}),120)}
+ let n=0;const go=()=>{el.scrollIntoView({block:'start'});if(++n<4)requestAnimationFrame(go)};go();
+ /* 字型或上方條文晚一點排好時會推動版面：對準到穩定為止，使用者一動就停 */
+ const my=++J,t0=Date.now(),hold=()=>{if(my!==J||!el.isConnected||Date.now()-t0>3000)return;el.scrollIntoView({block:'start'});setTimeout(hold,120)};setTimeout(hold,120)}
+let J=0;for(const t of['wheel','touchstart','pointerdown','keydown'])addEventListener(t,()=>{J++},{passive:true,capture:true});
 function drawLaw(o,li){G.p=o.p;G.o=o;G.flt='';let s='',toc='',n=0;const A=o.a;
  A.forEach((a,i)=>{if(a.h){let f='';for(let j=i+1;j<A.length;j++)if(A[j].n){f=A[j].n;break}const t=esc(chT(a.h));s+=`<h2 class="ch v${a.v}" id="ch-${n}">${t}</h2>`;toc+=`<a class="v${a.v}" href="#law-${o.p}-${f}" data-ch="${n}">${t} <small>${f}</small></a>`;n++}else s+=artHTML(o,a)});
  const off=o.u,conv=o.lv==='公約';
