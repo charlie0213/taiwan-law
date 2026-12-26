@@ -96,7 +96,7 @@ addEventListener('scroll',()=>{if(!spyT&&G.spy)spyT=setTimeout(G.spy,140)},{pass
 /* ---------- 條文清單：點搜尋框就打開，用滑的選 ---------- */
 const pk=$('#pk'),pkl=$('#pkl'),rail=$('#rail'),bub=$('#bub'),Q={};
 const touch=()=>matchMedia('(pointer:coarse)').matches;
-const chT=h=>h.replace(/^(第)\s*(.+?)\s*([編部章節款目])(?=\s|$)/,(m,x,y,z)=>x+y.replace(/\s/g,'')+z);
+const chT=h=>h.replace(/^(第)\s*(.+?)\s*([編部章節款目])(?=\s|之|$)/,(m,x,y,z)=>x+y.replace(/\s/g,'')+z);
 const pbText=()=>{const b=$('#pb');if(b){const s=$('span',b);s.textContent=G.flt||'選條號，或找字';s.classList.toggle('has',!!G.flt)}};
 function curArt(){const A=$$('#arts .art');if(!A.length)return'';const y=$('.sub').getBoundingClientRect().bottom+8;let a=0,b=A.length-1;while(a<b){const m=(a+b)>>1;if(A[m].getBoundingClientRect().bottom>y)b=m;else a=m+1}return A[a].dataset.n}
 function pkRows(v){const o=G.o,f=fold(v).replace(/\s/g,'');let A=o.a,ts=[];
