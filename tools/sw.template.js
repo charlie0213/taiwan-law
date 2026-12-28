@@ -10,8 +10,9 @@ async function grab(c,f){if(await c.match(key(f)))return;
  const b=await r.arrayBuffer();if(await sha(b)!==FILES[f])throw Error(f+' 內容不符');
  await c.put(key(f),new Response(b,{headers:{'Content-Type':r.headers.get('Content-Type')||''}}))}
 /* 全部存好才算安裝完成；中斷時已存的會留著，下次接著抓 */
-self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE),q=Object.keys(FILES);
- await Promise.all([1,2,3,4].map(async()=>{while(q.length)await grab(c,q.shift())}))})()));
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE),q=Object.keys(FILES),all=q.length;let n=0;
+ const tell=async()=>{const m={n:++n,all};for(const w of await self.clients.matchAll({includeUncontrolled:true}))w.postMessage(m)};
+ await Promise.all([1,2,3,4].map(async()=>{while(q.length){await grab(c,q.shift());await tell()}}))})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE),ok=new Set(Object.keys(FILES).map(key));
  for(const r of await c.keys())if(!ok.has(r.url))await c.delete(r);await self.clients.claim()})()));
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});

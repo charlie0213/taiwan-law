@@ -42,7 +42,7 @@ const lawHash=(p,no,x,k)=>`#law-${p}${no?'-'+no:''}${x?'-p'+x:''}${k?'-k'+k:''}`
 /* ---------- 首頁 ---------- */
 const lawRow=l=>`<a href="#law-${l[0]}"><span>${esc(l[1])}</span><small>${l[4]?tw(l[4]):'公約'}</small></a>`;
 function home(){title('');nav('home');
- main.innerHTML=`<div class="chips" aria-label="依類別跳到">${I.cats.map((c,i)=>`<a href="#cat-${i}">${esc(c)}</a>`).join('')}</div><p class="note">點法規名稱，就會看到每一條、每一項、每一款。右邊的日期是最後修正日（民國）。</p>${I.cats.map((c,i)=>{const ls=I.laws.filter(l=>l[2]===c);return`<section class="cat" id="cat-${i}"><h2>${esc(c)}<small>${ls.length} 部</small></h2><div class="laws">${ls.map(lawRow).join('')}</div></section>`}).join('')}<p class="note" style="padding-top:26px">法規資料日期：${twl(I.date)}。正式內容以<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>為準。<a href="#about">收錄範圍和資料來源</a></p>`}
+ main.innerHTML=`<div class="chips" aria-label="依類別跳到">${I.cats.map((c,i)=>`<a href="#cat-${i}">${esc(c)}</a>`).join('')}</div><p class="note">點法規名稱，就會看到每一條、每一項、每一款。右邊的日期是最後修正日（民國）。</p><p class="offh"><a href="#about" id="offh"></a></p>${I.cats.map((c,i)=>{const ls=I.laws.filter(l=>l[2]===c);return`<section class="cat" id="cat-${i}"><h2>${esc(c)}<small>${ls.length} 部</small></h2><div class="laws">${ls.map(lawRow).join('')}</div></section>`}).join('')}<p class="note" style="padding-top:26px">法規資料日期：${twl(I.date)}。正式內容以<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>為準。<a href="#about">收錄範圍和資料來源</a></p>`;offNote()}
 /* ---------- 法規頁 ---------- */
 const LV={P:0,N:0,L:1,K:1,M:2,S:3},LT={P:'項',K:'款',M:'目',L:'類'};
 function lines(a){const T=a.t.split('\n'),M=a.m.split(' '),o=[];let lv=0,cur={},off=0;const multi=M.includes('P2'),inL=M.some(x=>x[0]==='L');
@@ -233,12 +233,17 @@ addEventListener('hashchange',route);
 async function start(){try{I=await get('index');[...I.fold[0]].forEach((c,i)=>FM.set(c,I.fold[1][i]));I.di={};I.dec.forEach(d=>I.di[d[0]]=d);route()}catch(e){main.innerHTML='<p class="load">資料沒有載入成功。<button type="button" class="more" data-re>再試一次</button></p>'}}
 start();
 /* ---------- 離線 ---------- */
-const SW=navigator.serviceWorker,offNote=()=>{const e=$('#off');if(e)e.textContent=!SW?'這個瀏覽器不支援離線使用。':SW.controller?'離線資料已存在這台裝置上，沒有網路也能查。':'離線資料還沒存好。請保持連線，讓這個網站開著一下。'};
+const SW=navigator.serviceWorker;let offP='',offBad=0;
+const offNote=()=>{const e=$('#off'),h=$('#offh'),ok=SW&&SW.controller;
+ if(e)e.textContent=!SW?'這個瀏覽器不支援離線使用。':ok?'離線資料已存在這台裝置上，沒有網路也能查。':offBad?'離線資料沒有存好。請確認有網路，關掉後重新打開。':'離線資料還沒存好。請保持連線，讓這個網站開著一下。';
+ if(h){h.textContent=!SW?'這個瀏覽器不支援離線':ok?'✓ 可離線使用':offBad?'離線資料沒存好，請重新打開':'離線資料下載中'+offP;h.classList.toggle('ok',!!ok)}};
 if(SW)addEventListener('load',async()=>{const first=!SW.controller;let swap=false;
  SW.addEventListener('controllerchange',()=>{if(swap){location.reload();return}offNote();if(first)toast('離線資料已存好，沒有網路也能查')});
+ SW.addEventListener('message',e=>{if(e.data&&e.data.all){offP=` ${e.data.n}/${e.data.all}`;offNote()}});SW.startMessages();
  try{const r=await SW.register('sw.js');
+  const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='redundant'&&!SW.controller){offBad=1;offNote()}});
   /* 上次抓好的新版，在剛打開時換上；使用途中不換 */
   if(r.waiting&&r.active){swap=true;r.waiting.postMessage('skip')}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
   if(matchMedia('(display-mode:standalone)').matches)navigator.storage?.persist?.().catch(()=>{});
- }catch(e){console.warn(e)}});
+ }catch(e){console.warn(e);offBad=1;offNote()}});

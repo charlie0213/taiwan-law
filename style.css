@@ -37,7 +37,7 @@ main{padding:0 max(16px,env(safe-area-inset-right)) calc(70px + var(--safe)) max
 .laws{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:30px}
 .laws a{display:flex;align-items:baseline;gap:12px;min-height:48px;padding:9px 4px;border-bottom:1px solid var(--line2);color:var(--ink);text-decoration:none;line-height:1.55}
 .laws a:hover{background:var(--soft)}.laws a>span:first-child{flex:1;font-weight:500}.laws small{flex:none;color:var(--ink3);font-size:14px;font-variant-numeric:tabular-nums}
-.note{color:var(--ink2);font-size:15px;line-height:1.75}
+.note{color:var(--ink2);font-size:15px;line-height:1.75}.offh{font-size:15px;line-height:1.75}.offh a{display:inline-block;padding:6px 0;color:var(--ink2);text-decoration:none}.offh a.ok{color:var(--acc);font-weight:700}
 /* 法規頁 */
 .pg{display:grid;grid-template-columns:minmax(0,1fr)}
 .hd{padding:22px 0 12px}.hd h1{font:900 clamp(1.45em,5vw,2em)/1.35 var(--head);text-wrap:balance}
