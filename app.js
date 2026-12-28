@@ -224,7 +224,7 @@ document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest(s);let b;
  else if(c('[data-re]'))start();
  else if(b=c('#aa')){const p=$('#pop');p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);setPop()}
  else if(b=c('[data-fs]')){P.fs=Math.max(14,Math.min(26,(P.fs||17)+ +b.dataset.fs));document.documentElement.style.setProperty('--fs',P.fs+'px');save();setPop()}
- else if(b=c('[data-th]')){P.theme=b.dataset.th;if(P.theme)document.documentElement.dataset.reader=P.theme;else delete document.documentElement.dataset.reader;save();setPop()}
+ else if(b=c('[data-th]')){P.theme=b.dataset.th;if(P.theme)document.documentElement.dataset.reader=P.theme;else delete document.documentElement.dataset.reader;barColor(P.theme);save();setPop()}
  else if(b=c('a[href^="#"]')){if(b.closest('#pk'))pkClose();if(b.hasAttribute('data-s'))pend=S.q;if(b.id==='skip'){e.preventDefault();main.focus();return}if(b.getAttribute('href')===location.hash){e.preventDefault();route()}if(b.closest('#toc'))toc(false)}});
 const setPop=()=>{$('#fsv').textContent=P.fs||17;$$('[data-th]').forEach(b=>b.setAttribute('aria-pressed',(P.theme||'')===b.dataset.th))};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!pk.showModal)pkClose();toc(false);$('#pop').hidden=true}if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});

@@ -9,12 +9,20 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小六法">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0F1614" media="(prefers-color-scheme:dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
 <link rel="stylesheet" href="style.css?v=5a1a405f">
 <script>
-try{var s=JSON.parse(localStorage.getItem('xlf-v1')||'{}');if(s.theme)document.documentElement.dataset.reader=s.theme;if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px')}catch(e){}
+function barColor(t){document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=(t||(m.media.indexOf('dark')>0?'dark':'light'))==='dark'?'#0F1614':'#FFFFFF'})}
+try{var s=JSON.parse(localStorage.getItem('xlf-v1')||'{}');if(s.theme){document.documentElement.dataset.reader=s.theme;barColor(s.theme)}if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px')}catch(e){}
 </script>
 </head>
 <body>
@@ -41,6 +49,6 @@ try{var s=JSON.parse(localStorage.getItem('xlf-v1')||'{}');if(s.theme)document.d
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="load">這個網站需要開啟 JavaScript。</p></noscript>
-<script src="app.js?v=bd06be8b"></script>
+<script src="app.js?v=725e7b7a"></script>
 </body>
 </html>
