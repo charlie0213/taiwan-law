@@ -182,10 +182,11 @@ function about(){title('說明');nav('about');const n=I.laws.reduce((s,l)=>s+l[6
  main.innerHTML=`<div class="about col"><div class="hd"><h1>說明</h1></div>
  <h2>收錄範圍</h2><p>三本市面上的小六法目錄合起來有 ${I.laws.length+I.missing.length} 種法規，這裡收錄 ${I.laws.length} 種的全文，共 ${n.toLocaleString()} 條；另有釋字第 1 號到第 813 號，以及憲判字 60 件（111 年憲判字第 1 號到 115 年憲判字第 8 號）。</p><ul>${Object.values(I.books).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
  <p>下面 ${I.missing.length} 種在小六法目錄裡，但這次的資料來源沒有全文，所以沒有收錄。有連結的可以點到官方網站看：</p><ul>${I.missing.map(m=>`<li>${OFF[m[0]]?`<a href="${OFF[m[0]]}" target="_blank" rel="noopener">${esc(m[0])}</a>`:esc(m[0])+'（還沒找到官方全文頁）'}</li>`).join('')}</ul>
+ <h2>離線使用</h2><p id="off" role="status"></p><p>第一次打開時會把全部法規和裁判存進裝置，大約下載 4 MB。官方網站的連結和附件還是要有網路。</p>
  <h2>資料來源和日期</h2><ul><li>法規：法務部「全國法規資料庫」開放資料（政府資料開放授權條款第 1 版），資料日期 ${twl(I.date)}，經 GitHub 上的 <a href="https://github.com/kong0107/mojLawSplitJSON" target="_blank" rel="noopener">mojLawSplitJSON</a> 取得。</li><li>釋字：司法院大法官解釋，經 <a href="https://github.com/kong0107/jyi" target="_blank" rel="noopener">jyi</a> 取得，解釋文另外和 <a href="https://github.com/lawchat-oss/mcp-taiwan-legal-db" target="_blank" rel="noopener">mcp-taiwan-legal-db</a> 全部比對過。</li><li>憲判字：憲法法庭判決，經 <a href="https://github.com/kong0107/cons.judicial" target="_blank" rel="noopener">cons.judicial</a> 取得，主文以同樣方式比對過 58 件。</li><li>公約 ${cv.length} 部：中文本經 <a href="https://github.com/lawchat-oss/open-treaties" target="_blank" rel="noopener">open-treaties</a> 取得，各部的原始出處寫在該頁。</li></ul><p>法規修正後，這裡要重新整理資料才會更新。正式內容以<a href="https://law.moj.gov.tw/" target="_blank" rel="noopener">全國法規資料庫</a>和<a href="https://cons.judicial.gov.tw/" target="_blank" rel="noopener">憲法法庭</a>公布的為準。</p>
  <h2>項、款、目怎麼標</h2><p>法規文字完全照原文，前面的「第1項」「第2款」「第3目」是依原文的分段和編號加上的標示，分法照<a href="#law-A0030133-8">中央法規標準法第 8 條</a>。只有一項的條文，引用時不寫第 1 項，所以不標「第1項」，底下的款和目照樣標。含表格的條文不標。</p><p>點標示可以複製那一項或那一款，連同出處。</p>
  <h2>重點顏色怎麼來</h2><p>解釋文和主文裡的 <mark class="ha">結論</mark> 和 <mark class="hb">理由、標準</mark>，是由 AI 逐件讀過原文後挑出來的，只加顏色，沒有改字，也不是法院標的。理由書裡 <mark class="ga">較淡的顏色</mark>，是程式把含有相同字句的句子對出來的，沒有逐句讀過。考試或引用時請看全文。</p>
- <h2>相關裁判怎麼來</h2><p>依官方網站每件裁判的「相關法令」清單，反過來列在法條下面。清單上的條號是裁判當時的條號，法規後來改過時，可能對不上現在的條文。</p></div>`;scrollTo(0,0)}
+ <h2>相關裁判怎麼來</h2><p>依官方網站每件裁判的「相關法令」清單，反過來列在法條下面。清單上的條號是裁判當時的條號，法規後來改過時，可能對不上現在的條文。</p></div>`;scrollTo(0,0);offNote()}
 /* ---------- 路由 ---------- */
 const go=h=>{if(location.hash==='#'+h)route();else location.hash=h},title=t=>{document.title=t?t+'｜小六法隨身查':'小六法隨身查'},nav=t=>$$('.tabs a').forEach(a=>a.dataset.t===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 const lost=t=>{main.innerHTML=`<p class="load">${t}<br><a href="#home">回到法規清單</a></p>`};
@@ -231,3 +232,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!pk.showModal)pkClose();t
 addEventListener('hashchange',route);
 async function start(){try{I=await get('index');[...I.fold[0]].forEach((c,i)=>FM.set(c,I.fold[1][i]));I.di={};I.dec.forEach(d=>I.di[d[0]]=d);route()}catch(e){main.innerHTML='<p class="load">資料沒有載入成功。<button type="button" class="more" data-re>再試一次</button></p>'}}
 start();
+/* ---------- 離線 ---------- */
+const SW=navigator.serviceWorker,offNote=()=>{const e=$('#off');if(e)e.textContent=!SW?'這個瀏覽器不支援離線使用。':SW.controller?'離線資料已存在這台裝置上，沒有網路也能查。':'離線資料還沒存好。請保持連線，讓這個網站開著一下。'};
+if(SW)addEventListener('load',async()=>{const first=!SW.controller;let swap=false;
+ SW.addEventListener('controllerchange',()=>{if(swap){location.reload();return}offNote();if(first)toast('離線資料已存好，沒有網路也能查')});
+ try{const r=await SW.register('sw.js');
+  /* 上次抓好的新版，在剛打開時換上；使用途中不換 */
+  if(r.waiting&&r.active){swap=true;r.waiting.postMessage('skip')}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
+  if(matchMedia('(display-mode:standalone)').matches)navigator.storage?.persist?.().catch(()=>{});
+ }catch(e){console.warn(e)}});

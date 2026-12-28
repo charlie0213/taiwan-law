@@ -11,3 +11,7 @@
 - 公約中文本：經 [open-treaties](https://github.com/lawchat-oss/open-treaties) 取得
 
 項、款的標示、重點顏色的由來和沒有收錄的法規，見網站的「說明」頁。正式內容以[全國法規資料庫](https://law.moj.gov.tw/)和[憲法法庭](https://cons.judicial.gov.tw/)公布的為準。
+
+## 離線與更新
+
+`sw.js` 會把整個網站存進裝置。改過 `index.html`、`app.js`、`style.css` 或 `data/` 之後，要先執行 `python3 tools/build_sw.py` 再提交，否則已經存過離線資料的裝置會一直看到舊版。
