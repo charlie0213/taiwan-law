@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=d4277baf">
+<link rel="stylesheet" href="style.css?v=07e01abb">
 <script>
 function barColor(t){document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=(t||(m.media.indexOf('dark')>0?'dark':'light'))==='dark'?'#0F1614':'#FFFFFF'})}
 try{var s=JSON.parse(localStorage.getItem('xlf-v1')||'{}');if(s.theme){document.documentElement.dataset.reader=s.theme;barColor(s.theme)}if(s.fs)document.documentElement.style.setProperty('--fs',s.fs+'px')}catch(e){}
@@ -47,8 +47,9 @@ try{var s=JSON.parse(localStorage.getItem('xlf-v1')||'{}');if(s.theme){document.
   <p class="pkn" id="pkn" role="status"></p>
   <div class="pkb"><nav class="pkl" id="pkl" aria-label="條文清單"></nav><div class="rail" id="rail" aria-hidden="true"><i></i></div><output class="bub" id="bub" aria-hidden="true" hidden></output></div>
 </dialog>
+<div id="up" role="status" hidden><button type="button" id="upgo">有新版，點這裡更新</button><button type="button" id="upx" aria-label="先不更新">✕</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="load">這個網站需要開啟 JavaScript。</p></noscript>
-<script src="app.js?v=99a87816"></script>
+<script src="app.js?v=16684e7e"></script>
 </body>
 </html>

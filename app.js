@@ -244,6 +244,11 @@ if(SW)addEventListener('load',async()=>{const first=!SW.controller;let swap=fals
   const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='redundant'&&!SW.controller){offBad=1;offNote()}});
   /* 上次抓好的新版，在剛打開時換上；使用途中不換 */
   if(r.waiting&&r.active){swap=true;r.waiting.postMessage('skip')}
+  /* 使用途中抓好新版：只提示，由使用者決定何時換 */
+  const up=$('#up'),show=()=>{if(r.waiting&&r.active&&!swap)up.hidden=false},watch=w=>{if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')show()})};
+  watch(r.installing);r.addEventListener('updatefound',()=>watch(r.installing));
+  $('#upgo').addEventListener('click',()=>{if(!r.waiting){location.reload();return}swap=true;$('#upgo').textContent='更新中…';r.waiting.postMessage('skip')});
+  $('#upx').addEventListener('click',()=>{up.hidden=true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
   if(matchMedia('(display-mode:standalone)').matches)navigator.storage?.persist?.().catch(()=>{});
  }catch(e){console.warn(e);offBad=1;offNote()}});
